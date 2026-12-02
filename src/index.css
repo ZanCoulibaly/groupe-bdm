@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bdm-blue: #0C65A9;
+  --color-bdm-deep: #073F6B;
+  --color-bdm-night: #04243F;
+  --color-bdm-abyss: #021627;
+  --color-bdm-green: #1E9B3F;
+  --color-bdm-mint: #7CE09A;
+  --color-bdm-gold: #F5C451;
+  --color-bdm-sand: #F6F2EA;
+  --color-ink: #14212E;
+  --color-muted: #5B6B7A;
+  --color-line: #E3E8EE;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display font-bold tracking-tight; }
+}
+
+@utility stripes {
+  background: repeating-linear-gradient(135deg, transparent 0 26px, rgb(30 155 63 / 0.5) 26px 40px);
+}
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+@keyframes heroIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes dash { to { stroke-dashoffset: -22; } }
+@keyframes ping-slow { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes promoFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes promoFadeOut { to { opacity: 0; } }
+@keyframes promoIn { from { opacity: 0; transform: translateY(24px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes promoOut { to { opacity: 0; transform: translateY(12px) scale(.97); } }
+
+@media (prefers-reduced-motion: reduce) {
+  #promo-dialog, #promo-dialog * { animation: none !important; }
+}
