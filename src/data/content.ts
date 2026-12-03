@@ -110,14 +110,15 @@ export const cities: City[] = [
   { name: 'Cotonou', lat: 6.37, lon: 2.39, status: 'projet', label: 'Projet 2024 – 2027', country: 'Bénin', flag: '🇧🇯' },
 ];
 
+// iso : codes des pays sur la carte (ISO 3166 alpha-3) — vide pour les implantations hors carte.
 export const countries = [
-  { name: 'Mali', detail: 'BDM-SA · Siège, Bamako', status: 'hq' as const },
-  { name: "Côte d'Ivoire", detail: 'BDU-CI · Abidjan', status: 'filiale' as const },
-  { name: 'Burkina Faso', detail: 'BDU-BF · Ouagadougou', status: 'filiale' as const },
-  { name: 'Guinée-Bissau', detail: 'BDU-GB · Bissau', status: 'filiale' as const },
-  { name: 'Sénégal & Togo', detail: 'Succursales BDM · Dakar, Lomé', status: 'succursale' as const },
-  { name: 'France & Espagne', detail: 'Bureaux de représentation', status: 'representation' as const },
-  { name: 'Niger & Bénin', detail: 'Plan stratégique 2024 – 2027', status: 'projet' as const },
+  { name: 'Mali', detail: 'BDM-SA · Siège, Bamako', status: 'hq' as const, iso: ['MLI'] },
+  { name: "Côte d'Ivoire", detail: 'BDU-CI · Abidjan', status: 'filiale' as const, iso: ['CIV'] },
+  { name: 'Burkina Faso', detail: 'BDU-BF · Ouagadougou', status: 'filiale' as const, iso: ['BFA'] },
+  { name: 'Guinée-Bissau', detail: 'BDU-GB · Bissau', status: 'filiale' as const, iso: ['GNB'] },
+  { name: 'Sénégal & Togo', detail: 'Succursales BDM · Dakar, Lomé', status: 'succursale' as const, iso: ['SEN', 'TGO'] },
+  { name: 'France & Espagne', detail: 'Bureaux de représentation', status: 'representation' as const, iso: [] as string[] },
+  { name: 'Niger & Bénin', detail: 'Plan stratégique 2024 – 2027', status: 'projet' as const, iso: ['NER', 'BEN'] },
 ];
 
 export const ambitions: Ambition[] = [
