@@ -1,7 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { nav, socials, utilityLinks } from '../data/content';
-import { digital } from '../data/offers';
+import { digital, segments } from '../data/offers';
+
+// Sous-menu « Nos offres » : les pages par clientèle, puis les services.
+const offerLinks = [
+  ...segments.map((s) => ({ href: s.path, label: s.label })),
+  { href: '/banque-digitale', label: 'Banque digitale' },
+  { href: '/conditions-de-banque', label: 'Conditions de banque' },
+];
+const OFFERS = '/metiers';
 import { asset } from '../asset';
 
 export default function Header() {
@@ -47,20 +55,35 @@ export default function Header() {
         <nav aria-label="Menu principal" className="hidden lg:block">
           <ul className="flex gap-8 text-[0.93rem] font-semibold">
             {nav.map((n) => (
-              <li key={n.href}>
+              <li key={n.href} className={n.href === OFFERS ? 'group/menu relative' : undefined}>
                 <NavLink
                   to={n.href}
-                  className={({ isActive }) =>
-                    `group relative py-1.5 transition ${solid ? (isActive ? 'text-bdm-blue' : 'text-ink hover:text-bdm-blue') : isActive ? 'text-white' : 'text-white/90 hover:text-white'}`
-                  }
+                  className={({ isActive: active }) => {
+                    const isActive = active || (n.href === OFFERS && offerLinks.some((l) => pathname === l.href));
+                    return `group relative py-1.5 transition ${solid ? (isActive ? 'text-bdm-blue' : 'text-ink hover:text-bdm-blue') : isActive ? 'text-white' : 'text-white/90 hover:text-white'}`;
+                  }}
                 >
-                  {({ isActive }) => (
+                  {({ isActive: active }) => (
                     <>
                       {n.label}
-                      <span className={`absolute bottom-0 left-0 h-0.5 bg-bdm-green transition-all duration-300 group-hover:w-full ${isActive ? 'w-full' : 'w-0'}`} />
+                      {n.href === OFFERS && <span aria-hidden="true" className="ml-1 text-xs">▾</span>}
+                      <span className={`absolute bottom-0 left-0 h-0.5 bg-bdm-green transition-all duration-300 group-hover:w-full ${active || (n.href === OFFERS && offerLinks.some((l) => pathname === l.href)) ? 'w-full' : 'w-0'}`} />
                     </>
                   )}
                 </NavLink>
+                {n.href === OFFERS && (
+                  <div className="invisible absolute top-full left-1/2 w-72 -translate-x-1/2 pt-4 opacity-0 transition duration-200 group-focus-within/menu:visible group-focus-within/menu:opacity-100 group-hover/menu:visible group-hover/menu:opacity-100">
+                    <ul className="overflow-hidden rounded-xl border border-line bg-white py-2 shadow-[0_20px_40px_-18px_rgba(4,36,63,.45)]">
+                      {offerLinks.map((l, i) => (
+                        <li key={l.href} className={i === segments.length ? 'mt-2 border-t border-line pt-2' : undefined}>
+                          <NavLink to={l.href} className={({ isActive }) => `block px-5 py-2.5 text-sm transition hover:bg-bdm-sand hover:text-bdm-blue ${isActive ? 'text-bdm-blue' : 'text-ink'}`}>
+                            {l.label}
+                          </NavLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
@@ -91,6 +114,15 @@ export default function Header() {
                 <NavLink to={n.href} className={({ isActive }) => `block border-b border-line py-3.5 font-semibold ${isActive ? 'text-bdm-blue' : 'text-ink'}`}>
                   {n.label}
                 </NavLink>
+                {n.href === OFFERS && (
+                  <ul className="border-b border-line py-2 pl-4">
+                    {offerLinks.map((l) => (
+                      <li key={l.href}>
+                        <NavLink to={l.href} className={({ isActive }) => `block py-2 text-sm ${isActive ? 'text-bdm-blue' : 'text-muted'}`}>{l.label}</NavLink>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>

@@ -5,7 +5,16 @@
 
 import type { IconName } from './content';
 
-export type OfferCategory = { id: string; title: string; products: string[]; note?: string };
+export type OfferCategory = {
+  id: string;
+  title: string;
+  /** Libellé dans le menu latéral (par défaut : title). */
+  menu?: string;
+  /** Colonne d'affichage sur grand écran (1 = gauche, 2 = droite), comme sur le site officiel. */
+  col: 1 | 2;
+  products: string[];
+  note?: string;
+};
 export type Segment = {
   slug: string;
   path: string;
@@ -15,7 +24,18 @@ export type Segment = {
   icon: IconName;
   contactSubject: string;
   categories: OfferCategory[];
+  /** Liens supplémentaires du menu latéral (rubriques partagées avec une autre page). */
+  sideLinks?: { label: string; href: string }[];
+  /** Bandeau promotionnel sous l'en-tête. */
+  banner?: { title: string; tagline: string; href: string };
+  partners: string[];
 };
+
+const ebanking = 'Le e-Banking « Cauris Net »';
+const assuranceHabitat = { title: 'BDM Assurance Habitat', tagline: 'Assurez le toit qui vous rassemble', href: '/particuliers#banque-assurance' };
+const partnersTransfer = ['MoneyGram', 'Orange Money', 'Moov Money', 'Transfast'];
+const partnersIntl = ['BCEAO', 'Juba Express', 'SWIFT · Code BDMAMLBA', 'Western Union'];
+const bancassuranceLink = { label: 'Banque assurance', href: '/particuliers#banque-assurance' };
 
 export const segments: Segment[] = [
   {
@@ -26,32 +46,36 @@ export const segments: Segment[] = [
     intro: 'Comptes, cartes, crédits, packages, assurances et transferts : les solutions de la BDM-SA pour gérer votre argent au quotidien et réaliser vos projets.',
     icon: 'person',
     contactSubject: 'Particuliers',
+    banner: assuranceHabitat,
     categories: [
-      { id: 'comptes', title: 'Comptes', products: ['Compte courant', 'Compte d’épargne', 'Dépôt à terme', 'Compte courant pour étrangers au Mali'] },
-      { id: 'monetique', title: 'Produits monétiques', products: ['Carte VISA Classique', 'Carte VISA Gold', 'Carte VISA Optimum', 'Cauris classique', 'Cauris épargne', 'Cauris Mansa', 'E-banking « Cauris Net »', 'SMS Banking'] },
-      { id: 'credits', title: 'Crédits', products: ['Crédit personnel', 'Crédit immédiat BDM-SA', 'Crédit immobilier', 'Prêt Acquéreur ACI / BDM-SA'] },
-      { id: 'packages', title: 'Packages', products: ['Pack Privilège', 'Pack Liberté', 'BDM Pack Nôgôya'] },
-      { id: 'digital', title: 'Services digitaux', products: ['DANAYA', 'BDM KUNKAN', 'mCAURIS'] },
-      { id: 'banque-assurance', title: 'Bancassurance', products: ['BDM Pharm’Assur', 'BDM Assurance Habitat', 'BDM Rente Éducation', 'BDM Assurance Voyage', 'BDM Épargne Retraite', 'BDM Assurance Découvert Bancaire'] },
-      { id: 'transferts', title: 'Transferts d’argent', products: ['Western Union', 'MoneyGram', 'RIA', 'Transfast', 'Orange Money', 'Moov Money', 'Juba Express', 'Danaya Pay (DMD)'] },
+      { id: 'comptes', title: 'Comptes', menu: 'Comptes particuliers', col: 1, products: ['Dépôt à terme', 'Compte d’épargne', 'Compte courant pour étrangers', 'Compte courant'] },
+      { id: 'credits', title: 'Crédits', col: 2, products: ['Crédit personnel', 'Prêt Acquéreur', 'Crédit immédiat', 'Crédit immobilier'] },
+      { id: 'monetique', title: 'Produits monétiques', col: 1, products: ['Carte VISA Classique', 'Carte VISA Gold', 'Carte VISA Optimum', 'Cauris classique', 'Cauris épargne', 'Cauris Mansa', ebanking, 'SMS Banking'] },
+      { id: 'packages', title: 'Packages', menu: 'Packages particuliers', col: 2, products: ['Pack Privilège', 'Pack Liberté', 'BDM Pack Nôgôya'] },
+      { id: 'digitaux', title: 'Digitaux', col: 2, products: ['DANAYA', 'BDM KUNKAN', 'mCAURIS'] },
+      { id: 'banque-assurance', title: 'Banque assurance', col: 2, products: ['BDM Pharm’Assur', 'BDM Assurance Habitat', 'BDM Rente Éducation', 'BDM Assurance Voyage', 'BDM Épargne Retraite', 'BDM Assurance Découvert Bancaire'] },
+      { id: 'transferts', title: 'Transferts', col: 1, products: ['Western Union', 'Transfast', 'RIA', 'Orange Money', 'Moov Money', 'MoneyGram', 'Juba Express', 'Danaya Pay (DMD)'] },
     ],
+    partners: partnersTransfer,
   },
   {
     slug: 'diaspora',
     path: '/diaspora',
-    label: 'Maliens de l’extérieur',
+    label: 'Maliens résidant à l’étranger',
     title: 'Maliens résidant à l’étranger : votre banque au pays',
-    intro: 'Où que vous viviez, gardez un compte au Mali, envoyez de l’argent à vos proches et financez votre maison ou votre terrain au pays, avec l’appui de BDM France et BDM Espagne.',
+    intro: 'Où que vous viviez, gardez un compte au Mali, envoyez de l’argent à vos proches et financez votre maison au pays, avec l’appui de BDM France et BDM Espagne.',
     icon: 'globe',
     contactSubject: 'Particuliers',
+    banner: assuranceHabitat,
     categories: [
-      { id: 'comptes', title: 'Comptes', products: ['Compte courant Malien à l’étranger', 'Compte épargne Malien résident à l’étranger', 'Dépôt à terme'] },
-      { id: 'credits', title: 'Crédits', products: ['Crédit immobilier', 'Crédit personnel', 'Crédit Diaspo Habitat'], note: 'Crédit Diaspo Habitat : prêt allant jusqu’à 100 millions FCFA pour financer un projet immobilier au Mali (selon l’affiche de la campagne BDM-SA).' },
-      { id: 'monetique', title: 'Produits monétiques', products: ['E-banking « Cauris Net »', 'Carte VISA Optimum', 'Carte VISA Classique', 'Carte GIM', 'BDM Alerte SMS'] },
-      { id: 'assurance', title: 'Assurance & assistance', products: ['Assurance rapatriement de corps', 'Diaspo Assistance'] },
-      { id: 'packages', title: 'Packages', products: ['Pack « Diaspo »'] },
-      { id: 'transferts', title: 'Transferts', products: ['BDM Diaspo Transferts', 'RIA', 'Transfast'] },
+      { id: 'comptes', title: 'Comptes', col: 1, products: ['Le Dépôt à terme', 'Compte Épargne Malien Résident à l’Étranger', 'Compte courant Malien à l’étranger'] },
+      { id: 'credit', title: 'Crédit', menu: 'Crédit immobilier', col: 2, products: ['Crédit immobilier', 'Crédit personnel'], note: 'Crédit Diaspo Habitat : jusqu’à 100 millions FCFA pour financer votre projet immobilier au Mali.' },
+      { id: 'monetique', title: 'Produits monétiques', col: 1, products: [ebanking, 'Carte VISA Optimum', 'Carte VISA Classique', 'Carte GIM', 'BDM Alerte SMS'] },
+      { id: 'packages', title: 'Packages', col: 2, products: ['Pack « Diaspo »'] },
+      { id: 'transfert', title: 'Transfert', col: 2, products: ['RIA', 'Transfast', 'BDM Diaspo Transferts'] },
+      { id: 'assurance-assistance', title: 'Assurance assistance', col: 1, products: ['Assurance rapatriement de corps', 'Diaspo Assistance'] },
     ],
+    partners: partnersIntl,
   },
   {
     slug: 'entreprises',
@@ -62,12 +86,14 @@ export const segments: Segment[] = [
     icon: 'briefcase',
     contactSubject: 'Entreprises & PME',
     categories: [
-      { id: 'comptes', title: 'Comptes', products: ['Compte commercial', 'Compte commercial immatriculé à l’étranger', 'Compte commercial immatriculé à l’étranger avec une représentation au Mali', 'Compte Association / ONG'] },
-      { id: 'financements', title: 'Financements', products: ['Financement de l’activité', 'Financement des investissements', 'Financement du commerce extérieur'] },
-      { id: 'operations', title: 'Opérations', products: ['BDM E-Paiement', 'Opérations à l’international'] },
-      { id: 'monetique', title: 'Produits monétiques', products: ['E-banking « Cauris Net »', 'Carte VISA Gold', 'SMS Banking'] },
-      { id: 'packages', title: 'Packages', products: ['Pack Business', 'Pack Business Pro'] },
+      { id: 'comptes', title: 'Comptes', col: 1, products: ['Compte commercial immatriculé à l’étranger', 'Compte commercial immatriculé à l’étranger avec une représentation au Mali', 'Compte commercial', 'Compte Association / ONG'] },
+      { id: 'financements', title: 'Financements', col: 2, products: ['Financement du commerce extérieur', 'Financement des investissements', 'Financement de l’activité'] },
+      { id: 'monetique', title: 'Produits monétiques', col: 1, products: ['SMS Banking', ebanking, 'Carte VISA Gold'] },
+      { id: 'packages', title: 'Packages', col: 2, products: ['Pack Business Pro', 'Pack Business'] },
+      { id: 'operations', title: 'Opérations', menu: 'Opérations à l’international', col: 1, products: ['BDM E-Paiement'] },
     ],
+    sideLinks: [bancassuranceLink],
+    partners: partnersTransfer,
   },
   {
     slug: 'professionnels',
@@ -78,12 +104,14 @@ export const segments: Segment[] = [
     icon: 'chart',
     contactSubject: 'Entreprises & PME',
     categories: [
-      { id: 'comptes', title: 'Comptes', products: ['Compte commercial', 'Compte commercial immatriculé à l’étranger', 'Compte commercial immatriculé à l’étranger avec une représentation au Mali'] },
-      { id: 'financements', title: 'Financements', products: ['Financement de l’activité', 'Financement des investissements', 'Financement du commerce extérieur'] },
-      { id: 'operations', title: 'Opérations à l’international', products: ['BDM E-Paiement'] },
-      { id: 'monetique', title: 'Produits monétiques', products: ['E-banking « Cauris Net »', 'SMS Banking'] },
-      { id: 'packages', title: 'Packages', products: ['Pack Business', 'Pack Business Pro'] },
+      { id: 'comptes', title: 'Comptes', col: 1, products: ['Compte commercial immatriculé à l’étranger avec une représentation au Mali', 'Compte commercial immatriculé à l’étranger', 'Compte commercial'] },
+      { id: 'financements', title: 'Financements', col: 2, products: ['Financement des investissements', 'Financement du commerce extérieur', 'Financement de l’activité'] },
+      { id: 'monetique', title: 'Produits monétiques', col: 1, products: ['SMS Banking', ebanking] },
+      { id: 'packages', title: 'Packages', col: 2, products: ['Pack Business Pro', 'Pack Business'] },
+      { id: 'operations', title: 'Opérations à l’international', col: 1, products: ['BDM E-Paiement'] },
     ],
+    sideLinks: [bancassuranceLink],
+    partners: partnersIntl,
   },
 ];
 

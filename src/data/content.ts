@@ -304,7 +304,7 @@ export const promo = {
   title: 'Achetez votre terrain au pays avec le Crédit Diaspo Habitat',
   text: 'Bénéficiez d’un prêt allant jusqu’à 100 millions FCFA pour financer votre projet immobilier au Mali.',
   image: '',
-  cta: { label: 'Je suis intéressé(e)', href: '/contact?objet=Particuliers' },
+  cta: { label: 'Je suis intéressé(e)', href: '/diaspora#credit' },
 };
 
 // Photos des sections (fichiers dans public/images/). Images illustratives générées par IA.
