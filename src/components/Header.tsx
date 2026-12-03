@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
-import { nav } from '../data/content';
+import { nav, socials, utilityLinks } from '../data/content';
+import { digital } from '../data/offers';
 import { asset } from '../asset';
 
 export default function Header() {
@@ -21,6 +22,17 @@ export default function Header() {
   const solid = scrolled || open;
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${solid ? 'border-b border-line bg-white/95 shadow-[0_10px_30px_-20px_rgba(4,36,63,.4)] backdrop-blur' : 'bg-transparent'}`}>
+      <div className={`hidden overflow-hidden transition-all duration-300 lg:block ${scrolled ? 'max-h-0' : 'max-h-10'} ${solid ? 'bg-bdm-night' : 'border-b border-white/15 bg-black/20'}`}>
+        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 text-xs font-semibold text-white/85 lg:px-8">
+          <ul className="flex gap-5">
+            {utilityLinks.map((l) => <li key={l.href}><Link to={l.href} className="hover:text-white">{l.label}</Link></li>)}
+          </ul>
+          <div className="flex items-center gap-4">
+            {socials.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-white">{s.label}</a>)}
+            <a href={digital.ebanking} target="_blank" rel="noopener noreferrer" className="rounded-full bg-bdm-green px-3 py-1 font-bold text-white hover:bg-[#178233]">BDMNET · E-banking</a>
+          </div>
+        </div>
+      </div>
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
         <Link to="/" className="flex items-center gap-3" aria-label="Groupe BDM — accueil">
           <span className={`block rounded-xl transition-all duration-300 ${solid ? '' : 'bg-white p-1.5 shadow-[0_8px_24px_-12px_rgba(0,0,0,.5)]'}`}>
@@ -82,9 +94,13 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <Link to="/contact" className="mt-5 inline-flex rounded-full bg-bdm-green px-5 py-3 text-sm font-bold text-white">
-            Nous contacter
-          </Link>
+          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+            {utilityLinks.map((l) => <li key={l.href}><Link to={l.href} className="text-muted hover:text-bdm-blue">{l.label}</Link></li>)}
+          </ul>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link to="/contact" className="inline-flex rounded-full bg-bdm-green px-5 py-3 text-sm font-bold text-white">Nous contacter</Link>
+            <a href={digital.ebanking} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full border-[1.5px] border-bdm-blue px-5 py-3 text-sm font-bold text-bdm-blue">BDMNET · E-banking</a>
+          </div>
         </nav>
       )}
     </header>

@@ -156,7 +156,7 @@ export default function Implantations({ page = false }: { page?: boolean }) {
                 <path d={`M${hq.x} ${hq.y} Q ${hq.x - 40} ${hq.y - 200} ${hq.x + 10} 18`} fill="none" stroke="rgba(158,199,235,.55)" strokeWidth="2" strokeDasharray="5 7" className="animate-[dash_2.4s_linear_infinite]" />
                 <g transform={`translate(${hq.x + 22} 26)`}>
                   <rect x="0" y="-17" width="214" height="30" rx="15" fill="rgba(4,36,63,.85)" stroke="rgba(158,199,235,.4)" />
-                  <text x="16" y="4" fontSize="14" fontWeight="700" fill="#CFE3F5" fontFamily="Montserrat, sans-serif">↑ Paris · Madrid (diaspora)</text>
+                  <text x="16" y="4" fontSize="14" fontWeight="700" fill="#CFE3F5" fontFamily="Montserrat, sans-serif">↑ Paris · Almería (diaspora)</text>
                 </g>
               </g>
 

@@ -27,14 +27,15 @@ export function MentionsLegalesPage() {
     <LegalPage eyebrow="Mentions légales" title="Mentions légales">
       <div>
         <h2>Éditeur du site</h2>
-        <p>Banque de Développement du Mali (BDM-SA), société anonyme au capital de [montant] FCFA.</p>
+        <p>{contact.legalName} (BDM-SA), société anonyme au capital de {contact.capital}.</p>
         <p>Siège social : {contact.address}.</p>
-        <p>Immatriculation : [numéro RCCM] · Agrément bancaire : [numéro].</p>
+        <p>RCCM : {contact.rccm} · Agrément bancaire : [numéro].</p>
+        <p>Tél. : {contact.phone} · E-mail : {contact.email}</p>
         <p>Directeur de la publication : [nom et fonction].</p>
       </div>
       <div>
         <h2>Hébergement</h2>
-        <p>[Nom, adresse et coordonnées de l’hébergeur du site].</p>
+        <p>Site hébergé par GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. [À mettre à jour en cas de changement d’hébergeur.]</p>
       </div>
       <div>
         <h2>Autorité de contrôle</h2>

@@ -1,7 +1,8 @@
 import Stats from '../components/Stats';
 import About from '../components/About';
 import Engagement from '../components/Engagement';
-import { MoreLink, PageHero, Reveal } from '../components/ui';
+import { MoreLink, PageHero, Reveal, SectionHead } from '../components/ui';
+import { rse } from '../data/content';
 
 export default function GroupePage() {
   return (
@@ -14,6 +15,15 @@ export default function GroupePage() {
       <Stats />
       <About page />
       <Engagement />
+      <section id="rse" className="scroll-mt-24 bg-bdm-sand py-20">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <SectionHead eyebrow="Responsabilité sociétale" title="Une banque engagée pour un développement durable" text={rse.text} />
+          <Reveal className="flex flex-wrap gap-3">
+            <a href={rse.policy} target="_blank" rel="noopener noreferrer" className="rounded-full bg-bdm-green px-6 py-3 font-bold text-white transition hover:bg-[#178233]">Lire la politique RSE (PDF)</a>
+            <a href={rse.annex} target="_blank" rel="noopener noreferrer" className="rounded-full border-[1.5px] border-bdm-blue px-6 py-3 font-bold text-bdm-blue transition hover:bg-white">Notes explicatives des enjeux (PDF)</a>
+          </Reveal>
+        </div>
+      </section>
       <section className="py-20">
         <div className="mx-auto grid max-w-7xl gap-5 px-6 md:grid-cols-3 lg:px-8">
           {[

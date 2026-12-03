@@ -52,7 +52,7 @@ public/logo.png           ← logo
 - Un globe de ~4 000 points se **génère** à l'ouverture : les points apparaissent depuis l'Afrique vers l'extérieur.
 - Les continents (Afrique, Europe, péninsule arabique) sont éclairés ; la zone UEMOA est plus lumineuse.
 - Les villes du Groupe sont placées à leurs coordonnées réelles ; des arcs lumineux partent de Bamako
-  vers les filiales, succursales, bureaux (Paris, Madrid) et projets (Niamey, Cotonou, en doré).
+  vers les filiales, succursales, bureaux (Paris, Almería) et projets (Niamey, Cotonou, en doré).
 - La souris fait légèrement pivoter le globe.
 - Économie d'énergie : l'animation se met en pause hors écran et dans un onglet masqué.
 - Accessibilité : si l'utilisateur a demandé à réduire les animations, le globe est affiché fixe.

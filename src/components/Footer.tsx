@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
-import { banks, contact, legalLinks, nav, slug, usefulLinks } from '../data/content';
+import { contact, legalLinks, nav, socials, usefulLinks } from '../data/content';
+import { segments } from '../data/offers';
 import { asset } from '../asset';
 
 export default function Footer() {
@@ -23,16 +24,24 @@ export default function Footer() {
                 <b className="font-display text-xl text-white">Groupe BDM</b>
               </div>
               <p>Siège central : {contact.address}</p>
-              {contact.phone && <p className="mt-2">{contact.phone}</p>}
-              {contact.email && <p className="mt-1">{contact.email}</p>}
+              <p className="mt-2">Tél. : {contact.phone}</p>
+              <p className="mt-1">Fax : {contact.fax}</p>
+              <p className="mt-1"><a href={`mailto:${contact.email}`} className="hover:text-white">{contact.email}</a></p>
+              <p className="mt-1">SWIFT : {contact.swift}</p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {socials.map((s) => <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full border border-white/20 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/10">{s.label}</a></li>)}
+              </ul>
             </div>
             <div>
               <h5 className="mb-4 text-xs font-bold uppercase tracking-[0.12em] text-white">Le Groupe</h5>
               <ul className="space-y-2.5">{nav.map((n) => <li key={n.href}><Link to={n.href} className="hover:text-white">{n.label}</Link></li>)}</ul>
             </div>
             <div>
-              <h5 className="mb-4 text-xs font-bold uppercase tracking-[0.12em] text-white">Nos banques</h5>
-              <ul className="space-y-2.5">{banks.map((b) => <li key={b.code}><Link to={`/banques#${slug(b.code)}`} className="hover:text-white">{b.code} — {b.country}</Link></li>)}</ul>
+              <h5 className="mb-4 text-xs font-bold uppercase tracking-[0.12em] text-white">Nos offres</h5>
+              <ul className="space-y-2.5">
+                {segments.map((s) => <li key={s.slug}><Link to={s.path} className="hover:text-white">{s.label}</Link></li>)}
+                <li><Link to="/conditions-de-banque" className="hover:text-white">Conditions de banque</Link></li>
+              </ul>
             </div>
             <div>
               <h5 className="mb-4 text-xs font-bold uppercase tracking-[0.12em] text-white">Liens utiles</h5>

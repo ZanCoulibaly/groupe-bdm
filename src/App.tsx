@@ -14,6 +14,15 @@ import InvestisseursPage from './pages/InvestisseursPage';
 import CarrieresPage from './pages/CarrieresPage';
 import { AccessibilitePage, ConfidentialitePage, MentionsLegalesPage } from './pages/LegalPages';
 import NotFoundPage from './pages/NotFoundPage';
+import OfferPage from './pages/OfferPage';
+import BanqueDigitalePage from './pages/BanqueDigitalePage';
+import AgencesPage from './pages/AgencesPage';
+import ReclamationPage from './pages/ReclamationPage';
+import AvisPage from './pages/AvisPage';
+import ConditionsBanquePage from './pages/ConditionsBanquePage';
+import PlanDuSitePage from './pages/PlanDuSitePage';
+import ActualiteDetailPage from './pages/ActualiteDetailPage';
+import { segments } from './data/offers';
 
 /** Remonte en haut à chaque changement de page, ou défile jusqu'à l'ancre (#…) demandée. */
 function ScrollManager() {
@@ -57,6 +66,14 @@ export default function App() {
           <Route path="implantations" element={<ImplantationsPage />} />
           <Route path="ambitions" element={<AmbitionsPage />} />
           <Route path="actualites" element={<ActualitesPage />} />
+          <Route path="actualites/:slug" element={<ActualiteDetailPage />} />
+          {segments.map((s) => <Route key={s.slug} path={s.slug} element={<OfferPage key={s.slug} segment={s} />} />)}
+          <Route path="banque-digitale" element={<BanqueDigitalePage />} />
+          <Route path="agences" element={<AgencesPage />} />
+          <Route path="reclamation" element={<ReclamationPage />} />
+          <Route path="avis" element={<AvisPage />} />
+          <Route path="conditions-de-banque" element={<ConditionsBanquePage />} />
+          <Route path="plan-du-site" element={<PlanDuSitePage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="investisseurs" element={<InvestisseursPage />} />
           <Route path="carrieres" element={<CarrieresPage />} />

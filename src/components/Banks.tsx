@@ -6,6 +6,7 @@ const tagStyle = {
   'Maison mère': 'bg-bdm-blue text-white',
   Filiale: 'bg-[#E8F5EC] text-bdm-green',
   Succursale: 'bg-[#E7F0F8] text-bdm-blue',
+  Europe: 'bg-[#F3EEE4] text-bdm-night',
 } as const;
 
 export default function Banks({ page = false }: { page?: boolean }) {
@@ -23,10 +24,11 @@ export default function Banks({ page = false }: { page?: boolean }) {
                 <h3 className={`text-2xl ${hq ? 'text-white' : 'text-bdm-night'}`}>{b.code}</h3>
                 <div className={`mb-4 text-sm ${hq ? 'text-[#CFE0F0]' : 'text-muted'}`}>{b.name} · {b.city}</div>
                 <p className={`flex-1 text-[0.95rem] ${hq ? 'text-[#CFE0F0]' : 'text-muted'}`}>{b.text}</p>
+                {b.address && <p className={`mt-4 text-sm font-semibold ${hq ? 'text-white/80' : 'text-ink'}`}>📍 {b.address}</p>}
                 <div className={`mt-6 flex items-center justify-between border-t pt-4 text-sm font-bold ${hq ? 'border-white/20' : 'border-line'}`}>
                   <span>{b.flag} {b.country}</span>
                   {b.url ? (
-                    <a href={b.url} className={hq ? 'text-bdm-mint' : 'text-bdm-blue'}>Visiter le site →</a>
+                    <a href={b.url} target="_blank" rel="noopener noreferrer" className={hq ? 'text-bdm-mint' : 'text-bdm-blue'}>Visiter le site →</a>
                   ) : (
                     <span className={`font-semibold ${hq ? 'text-white/60' : 'text-muted'}`}>Site à venir</span>
                   )}

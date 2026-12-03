@@ -52,12 +52,16 @@ export default function Contact({ page = false }: { page?: boolean }) {
         <Reveal className="self-start rounded-2xl bg-white p-8">
           <h3 className="mb-2 text-xl text-bdm-night">Siège du Groupe</h3>
           <p className="mb-6 text-muted">{contact.address}</p>
-          {contact.phone && <p className="mb-2 font-semibold">{contact.phone}</p>}
-          {contact.email && <p className="mb-6 font-semibold text-bdm-blue">{contact.email}</p>}
+          <dl className="mb-6 space-y-1.5 text-sm">
+            <div><dt className="inline font-bold">Tél. : </dt><dd className="inline"><a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`} className="hover:text-bdm-blue">{contact.phone}</a></dd></div>
+            <div><dt className="inline font-bold">Fax : </dt><dd className="inline">{contact.fax}</dd></div>
+            <div><dt className="inline font-bold">E-mail : </dt><dd className="inline"><a href={`mailto:${contact.email}`} className="text-bdm-blue">{contact.email}</a></dd></div>
+            <div><dt className="inline font-bold">SWIFT : </dt><dd className="inline">{contact.swift}</dd></div>
+          </dl>
           <h3 className="mb-2 text-xl text-bdm-night">Nos banques</h3>
-          <p className="mb-6 text-muted">Les coordonnées de chaque filiale figurent sur la page <Link to="/banques" className="text-bdm-blue underline underline-offset-4">Nos banques</Link>.</p>
+          <p className="mb-6 text-muted">Les coordonnées des filiales figurent sur la page <Link to="/banques" className="text-bdm-blue underline underline-offset-4">Nos banques</Link>, et celles des agences au Mali sur <Link to="/agences" className="text-bdm-blue underline underline-offset-4">Nos agences</Link>.</p>
           <h3 className="mb-2 text-xl text-bdm-night">Réclamations</h3>
-          <p className="text-muted">Choisissez l’objet « Réclamation » dans le formulaire.</p>
+          <p className="text-muted">Écrivez à <a href={`mailto:${contact.complaints}`} className="font-semibold text-bdm-blue">{contact.complaints}</a> ou choisissez l’objet « Réclamation » dans le formulaire. <Link to="/reclamation" className="text-bdm-blue underline underline-offset-4">En savoir plus</Link></p>
         </Reveal>
       </div>
     </section>
