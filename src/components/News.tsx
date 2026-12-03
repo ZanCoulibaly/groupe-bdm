@@ -1,5 +1,5 @@
 import { news } from '../data/content';
-import { Reveal, SectionHead } from './ui';
+import { Photo, Reveal, SectionHead } from './ui';
 
 const covers = ['from-bdm-blue to-bdm-deep', 'from-bdm-green to-[#127A2F]', 'from-[#2C8BD6] to-bdm-blue'];
 
@@ -13,6 +13,8 @@ export default function News({ page = false }: { page?: boolean }) {
             <Reveal as="article" key={n.title} delay={i * 90} className="group overflow-hidden rounded-2xl border border-line bg-white transition hover:-translate-y-1 hover:shadow-[0_20px_40px_-22px_rgba(4,36,63,.4)]">
               <div className={`relative h-44 overflow-hidden bg-gradient-to-br ${covers[i % covers.length]}`}>
                 <div className="absolute inset-0 stripes opacity-40 transition-transform duration-700 group-hover:scale-110 [clip-path:polygon(60%_0,100%_0,100%_100%,30%_100%)]" />
+                <Photo src={n.image} alt={n.imageAlt} className="transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                 <span className="absolute bottom-4 left-4 rounded-md bg-white px-2.5 py-1 text-[0.7rem] font-extrabold uppercase tracking-[0.08em] text-bdm-blue">{n.tag}</span>
               </div>
               <div className="p-6">

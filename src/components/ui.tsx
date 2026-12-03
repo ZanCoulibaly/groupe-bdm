@@ -1,7 +1,8 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useReveal } from '../hooks/useReveal';
 import type { IconName } from '../data/content';
+import { asset } from '../asset';
 
 export function Reveal({ children, className = '', delay = 0, as: Tag = 'div', id }: { children: ReactNode; className?: string; delay?: number; as?: 'div' | 'article' | 'li'; id?: string }) {
   const ref = useReveal<HTMLDivElement>();
@@ -88,4 +89,11 @@ export function Icon({ name, className = 'h-6 w-6' }: { name: IconName; classNam
       {paths[name]}
     </svg>
   );
+}
+
+/** Photo plein cadre (parent en position relative). Si le fichier est absent, rien n'est affiché : le fond du parent reste visible. */
+export function Photo({ src, alt = '', className = '' }: { src?: string; alt?: string; className?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (!src || failed) return null;
+  return <img src={asset(src)} alt={alt} loading="lazy" decoding="async" onError={() => setFailed(true)} className={`absolute inset-0 h-full w-full object-cover ${className}`} />;
 }

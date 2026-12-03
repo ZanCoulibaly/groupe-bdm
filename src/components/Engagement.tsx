@@ -1,5 +1,5 @@
-import { engagements } from '../data/content';
-import { Eyebrow, Reveal } from './ui';
+import { engagements, sectionImages } from '../data/content';
+import { Eyebrow, Photo, Reveal } from './ui';
 
 export default function Engagement() {
   return (
@@ -8,6 +8,9 @@ export default function Engagement() {
         <Reveal className="relative flex aspect-[4/3.4] items-end overflow-hidden rounded-3xl bg-gradient-to-br from-bdm-blue to-bdm-night p-9 text-white">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(124,224,154,.35),transparent_50%)]" />
           <div className="absolute inset-0 stripes opacity-70 [clip-path:polygon(55%_0,100%_0,100%_100%,15%_100%)]" />
+          <Photo src={sectionImages.engagement.src} alt={sectionImages.engagement.alt} />
+          {/* Voile bas : garde le texte lisible sur la photo */}
+          <div className="absolute inset-0 bg-gradient-to-t from-bdm-night/85 via-bdm-night/20 to-transparent" />
           <div className="relative">
             <b className="block font-display text-4xl">Une banque utile</b>
             <span className="text-white/80">Emplois, logement, agriculture : financer ce qui compte.</span>

@@ -27,7 +27,7 @@ export type City = {
   logo?: string;
 };
 export type Ambition = { title: string; text: string };
-export type NewsItem = { tag: string; title: string; text: string; date: string };
+export type NewsItem = { tag: string; title: string; text: string; date: string; image?: string; imageAlt?: string };
 
 export const nav = [
   { href: '/groupe', label: 'Le Groupe' },
@@ -136,9 +136,9 @@ export const engagements = [
 ];
 
 export const news: NewsItem[] = [
-  { tag: 'Stratégie', date: '9 mars 2024', title: 'Plan 2024 – 2027 : cap sur l’ensemble de l’UEMOA', text: 'Le Conseil d’administration de la BDM-SA lance un plan à moyen terme tourné vers l’expansion régionale.' },
-  { tag: 'Réseau', date: 'Date à compléter', title: 'La BDU-CI ouvre une agence à Yamoussoukro', text: 'La Banque de l’Union Côte d’Ivoire poursuit son expansion au cœur du pays.' },
-  { tag: 'Expansion', date: 'Date à compléter', title: 'Sénégal : inauguration de l’agence de Thiès', text: 'Une nouvelle étape pour devenir un partenaire de référence des entreprises sénégalaises.' },
+  { tag: 'Stratégie', date: '9 mars 2024', title: 'Plan 2024 – 2027 : cap sur l’ensemble de l’UEMOA', text: 'Le Conseil d’administration de la BDM-SA lance un plan à moyen terme tourné vers l’expansion régionale.', image: '/images/actualite-strategie.jpg', imageAlt: 'Réunion de dirigeants autour d’une table de conseil' },
+  { tag: 'Réseau', date: 'Date à compléter', title: 'La BDU-CI ouvre une agence à Yamoussoukro', text: 'La Banque de l’Union Côte d’Ivoire poursuit son expansion au cœur du pays.', image: '/images/actualite-agence-cote-divoire.jpg', imageAlt: 'Un conseiller accueille des clients dans une agence bancaire' },
+  { tag: 'Expansion', date: 'Date à compléter', title: 'Sénégal : inauguration de l’agence de Thiès', text: 'Une nouvelle étape pour devenir un partenaire de référence des entreprises sénégalaises.', image: '/images/actualite-agence-senegal.jpg', imageAlt: 'Façade d’une agence bancaire dans une rue animée' },
 ];
 
 export const contact = {
@@ -189,4 +189,10 @@ export const promo = {
   text: 'Bénéficiez d’un prêt allant jusqu’à 100 millions FCFA pour financer votre projet immobilier au Mali.',
   image: '',
   cta: { label: 'Je suis intéressé(e)', href: '/contact?objet=Particuliers' },
+};
+
+// Photos des sections (fichiers dans public/images/). Images illustratives générées par IA.
+// Si un fichier manque, la section garde son visuel aux couleurs du Groupe.
+export const sectionImages = {
+  engagement: { src: '/images/engagement-agriculture.jpg', alt: 'Deux agriculteurs souriants dans un champ irrigué au coucher du soleil' },
 };
