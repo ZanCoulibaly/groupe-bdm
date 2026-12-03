@@ -12,8 +12,8 @@
   --color-ink: #14212E;
   --color-muted: #5B6B7A;
   --color-line: #E3E8EE;
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-sans: "Montserrat", system-ui, sans-serif;
 }
 
 @layer base {

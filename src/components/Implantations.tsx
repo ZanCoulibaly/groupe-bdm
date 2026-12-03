@@ -41,7 +41,7 @@ export default function Implantations({ page = false }: { page?: boolean }) {
               ))}
               <circle cx="250" cy="150" r="30" fill="rgba(124,224,154,.15)" className="origin-[250px_150px] animate-[ping-slow_2.4s_ease-out_infinite]" />
               {pts.map((p) => (
-                <g key={p.n} fontFamily="Manrope" fontSize="13" fontWeight="700">
+                <g key={p.n} fontFamily="Montserrat" fontSize="13" fontWeight="700">
                   {p.s === 'proj' ? (
                     <circle cx={p.x} cy={p.y} r="7" fill="none" stroke="#F5C451" strokeWidth="2" strokeDasharray="3 2" />
                   ) : (
